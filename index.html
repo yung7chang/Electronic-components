@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基本電子零件與串並聯電路圖解教學｜國中理化互動教材</title>
+<style>
+  :root {
+    --bg: #f0f7ff;
+    --bg-accent: #e0efff;
+    --card: #ffffff;
+    --text-main: #0f2942;
+    --text-sub: #1e3a5f;
+    --text-muted: #4b6584;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --pos: #ef4444;       /* 正極 / 電流紅 */
+    --pos-soft: #fef2f2;
+    --pos-border: #fecaca;
+    --neg: #1e40af;       /* 負極藍 */
+    --neg-soft: #eff6ff;
+    --neg-border: #bfdbfe;
+    --orange: #f97316;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --border: #cfe2f3;
+    --shadow: 0 8px 24px rgba(15, 41, 66, 0.08);
+    --radius: 20px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    background: linear-gradient(180deg, #e8f3ff 0%, var(--bg) 35%, #f5f9ff 100%);
+    color: var(--text-main);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* 頂部標題與導覽列 */
+  header {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(15, 41, 66, 0.05);
+  }
+
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 20px 10px;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0ea5e9, #0369a1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    color: var(--text-main);
+    letter-spacing: 0.02em;
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .badge-pill {
+    background: var(--bg-accent);
+    color: var(--primary-dark);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: 1px solid #bae6fd;
+  }
+
+  /* 導覽分頁 */
+  nav.tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    border: 2px solid transparent;
+    background: #eef6ff;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab-btn:hover {
+    background: #dceeff;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+  }
+
+  /* 主內容區 */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .tab-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-intro {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .section-intro h2 {
+    margin: 0 0 8px;
+    font-size: 1.55rem;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-intro p {
+    margin: 0;
+    font-size: 1.08rem;
+    color: var(--text-sub);
+  }
+
+  /* 卡片與網格 */
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .grid-parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 22px;
+  }
+
+  @media (max-width: 960px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .grid-parts { grid-template-columns: 1fr; }
+  }
+
+  /* 標籤與強調色 */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .tag-polar {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+  .tag-nonpolar {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+  }
+  .tag-source {
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
+  }
+
+  .pos-text { color: var(--pos); font-weight: 800; }
+  .neg-text { color: var(--neg); font-weight: 800; }
+
+  /* 互動控制按鈕 */
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    padding: 14px 18px;
+    background: #f4f9ff;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+  }
+
+  .ctrl-btn {
+    border: none;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 3px 8px rgba(15, 41, 66, 0.12);
+  }
+
+  .ctrl-btn:active { transform: scale(0.97); }
+
+  .ctrl-btn.is-on {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+  }
+  .ctrl-btn.is-off {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+  }
+  .ctrl-btn.secondary {
+    background: #ffffff;
+    color: var(--text-main);
+    border: 2px solid #93c5fd;
+    box-shadow: none;
+  }
+  .ctrl-btn.secondary.broken {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+  }
+
+  /* 零件卡片內部排版 */
+  .part-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .part-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(15, 41, 66, 0.12);
+  }
+
+  .part-header {
+    padding: 16px 20px;
+    background: linear-gradient(90deg, #f0f7ff, #ffffff);
+    border-bottom: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .part-header h3 {
+    margin: 0;
+    font-size: 1.32rem;
+    color: var(--text-main);
+  }
+  .part-en {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    display: block;
+  }
+
+  .part-visuals {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #f8fbff;
+    border-bottom: 1.5px solid #e2eef9;
+  }
+
+  .visual-box {
+    background: #ffffff;
+    border: 1.5px solid #dceaf7;
+    border-radius: 14px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .visual-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    background: #eef6ff;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  .visual-box svg {
+    width: 100%;
+    height: auto;
+    max-height: 155px;
+    display: block;
+  }
+
+  .part-body {
+    padding: 16px 20px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .info-row {
+    background: #f8fbff;
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.98rem;
+  }
+
+  .info-row.polar-tip {
+    background: #fff7f7;
+    border-left-color: var(--pos);
+  }
+  .info-row.nonpolar-tip {
+    background: #f4fdf6;
+    border-left-color: var(--green);
+  }
+
+  .info-row strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text-main);
+  }
+
+  /* 電流動畫樣式 */
+  .svg-stage {
+    width: 100%;
+    background: #f8fbff;
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+    overflow: hidden;
+  }
+
+  .svg-stage svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @keyframes flowDash {
+    from { stroke-dashoffset: 36; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .current-flow {
+    stroke-dasharray: 10 8;
+    animation: flowDash 0.85s linear infinite;
+  }
+
+  .current-flow.paused {
+    animation-play-state: paused;
+    opacity: 0.2;
+  }
+
+  /* 比較表 */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    background: #fff;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+    font-size: 1rem;
+  }
+
+  th, td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #e2eef9;
+  }
+
+  th {
+    background: #e0f0ff;
+    color: var(--text-main);
+    font-weight: 800;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f8fbff; }
+
+  /* 測驗區 */
+  .quiz-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .quiz-q {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin: 0 0 14px;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 720px) {
+    .quiz-options { grid-template-columns: 1fr; }
+  }
+
+  .opt-btn {
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1.02rem;
+    font-weight: 600;
+    padding: 14px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eef6ff;
+  }
+
+  .opt-btn.correct {
+    border-color: var(--green);
+    background: #dcfce7;
+    color: #14532d;
+    font-weight: 800;
+  }
+
+  .opt-btn.wrong {
+    border-color: var(--pos);
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+
+  .quiz-feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok {
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    color: #166534;
+  }
+  .quiz-feedback.no {
+    background: #fef2f2;
+    border: 1.5px solid #fca5a5;
+    color: #991b1b;
+  }
+
+  .score-banner {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #fff;
+    padding: 18px 24px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+  }
+  .score-num {
+    font-size: 1.7rem;
+    font-weight: 900;
+  }
+
+  /* 狀態提示 */
+  .status-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .status-pill.on {
+    background: #dcfce7;
+    color: #15803d;
+  }
+  .status-pill.off {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-row">
+      <div class="brand-title">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <h1>基本電子零件與串並聯電路圖解教學</h1>
+          <p class="subtitle">國中三年級理化互動教材｜離線單檔版（適用投影機與平板）</p>
+        </div>
+      </div>
+      <span class="badge-pill">極簡淺藍高對比教學版</span>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">① 總覽與電流方向</button>
+      <button class="tab-btn" data-tab="parts">② 七大基本零件圖解</button>
+      <button class="tab-btn" data-tab="polarity">③ 有極性零件辨別特訓</button>
+      <button class="tab-btn" data-tab="circuits">④ 串聯與並聯接法圖解</button>
+      <button class="tab-btn" data-tab="quiz">⑤ 互動隨堂小測驗</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ==================== 分頁 1：總覽與電流方向 ==================== -->
+  <section id="overview" class="tab-panel active">
+    <div class="section-intro">
+      <h2>🔄 核心觀念：供電 vs 用電，電流怎麼流動？</h2>
+      <p>
+        在一個完整的閉合迴路（通路）中，必須先分清楚誰是<strong>「發電（提供電能）」</strong>的零件，誰是<strong>「消耗能量（用電/儲能）」</strong>的零件。
+      </p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 24px;">
+      <div class="card" style="border-top: 6px solid var(--orange);">
+        <span class="tag tag-source">發電 / 供電來源</span>
+        <h3 style="margin: 10px 0 6px; font-size: 1.3rem;">🔋 電池（供電端）</h3>
+        <p style="margin: 0; font-size: 1.02rem; color: var(--text-sub);">
+          電池是提供電能的零件，電流一律從電池的<span class="pos-text">正極（＋）流出去</span>，最後再統一流回電池的<span class="neg-text">負極（－）</span>。
+        </p>
+      </div>
+
+      <div class="card" style="border-top: 6px solid var(--pos);">
+        <span class="tag tag-polar">用電 / 儲能（有極性）</span>
+        <h3 style="margin: 10px 0 6px; font-size: 1.3rem;">💡 二極體、LED、電容</h3>
+        <p style="margin: 0; font-size: 1.02rem; color: var(--text-sub);">
+          這些有極性的零件屬於負載/儲能元件，電流一律從零件的<span class="pos-text">正極（＋）進去</span>、從<span class="neg-text">負極（－）出來</span>，方向接反就無法正常工作！
+        </p>
+      </div>
+
+      <div class="card" style="border-top: 6px solid var(--green);">
+        <span class="tag tag-nonpolar">通路與保護（無極性）</span>
+        <h3 style="margin: 10px 0 6px; font-size: 1.3rem;">🔀 開關、導線、電阻</h3>
+        <p style="margin: 0; font-size: 1.02rem; color: var(--text-sub);">
+          這三種零件<strong>沒有正負極之分</strong>，正向接或反向接都可以正常使用，負責連接路徑、控制通斷與限制電流。
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h3 style="margin:0; font-size:1.35rem;">📐 大型動態電流流程圖（點擊開關體驗通路與斷路）</h3>
+        <span id="overview-status" class="status-pill on">狀態：通路（電流流動中，LED 發亮）</span>
+      </div>
+
+      <div class="controls-bar">
+        <button id="overview-switch-btn" class="ctrl-btn is-on">
+          <span id="overview-switch-icon">⏻</span>
+          <span id="overview-switch-text">開關：ON（閉合通路）</span>
+        </button>
+        <span style="font-size:0.95rem; color:var(--text-muted); font-weight:600;">
+          觀察重點：紅色虛線箭頭代表「電流方向」，由電池正極出發，依序從各零件的正極進、負極出，最後統一流回電池負極！
+        </span>
+      </div>
+
+      <div class="svg-stage">
+        <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" aria-label="電流方向流程圖">
+          <defs>
+            <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+            </marker>
+            <filter id="glowYellow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="8" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- 背景分區框 -->
+          <rect x="20" y="25" width="175" height="290" rx="18" fill="#fff7ed" stroke="#fdba74" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="107" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#c2410c">供電區（發電）</text>
+
+          <rect x="235" y="25" width="665" height="290" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="568" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#1e40af">用電／儲能區（電流：正極進 ＋ → 負極出 －）</text>
+
+          <!-- 基礎靜態導線 -->
+          <path d="M 135 120 L 300 120 L 420 120 L 540 120 L 660 120 L 790 120 L 790 260 L 135 260 L 135 220"
+                fill="none" stroke="#94a3b8" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+
+          <!-- 動態電流路徑 -->
+          <path id="ov-flow" class="current-flow"
+                d="M 135 120 L 300 120 L 420 120 L 540 120 L 660 120 L 790 120 L 790 260 L 135 260 L 135 220"
+                fill="none" stroke="#ef4444" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+          <!-- 方向箭頭標示 -->
+          <g id="ov-arrows">
+            <line x1="205" y1="120" x2="225" y2="120" stroke="#ef4444" stroke-width="4" marker-end="url(#arrowRed)"/>
+            <line x1="465" y1="120" x2="485" y2="120" stroke="#ef4444" stroke-width="4" marker-end="url(#arrowRed)"/>
+            <line x1="600" y1="120" x2="620" y2="120" stroke="#ef4444" stroke-width="4" marker-end="url(#arrowRed)"/>
+            <line x1="790" y1="185" x2="790" y2="205" stroke="#ef4444" stroke-width="4" marker-end="url(#arrowRed)"/>
+            <line x1="500" y1="260" x2="480" y2="260" stroke="#ef4444" stroke-width="4" marker-end="url(#arrowRed)"/>
+            <line x1="240" y1="260" x2="220" y2="260" stroke="#ef4444" stroke-width="4" marker-end="url(#arrowRed)"/>
+          </g>
+
+          <!-- 電池（直立） -->
+          <g transform="translate(75, 110)">
+            <!-- 正極凸起 -->
+            <rect x="48" y="0" width="24" height="12" rx="3" fill="#dc2626"/>
+            <!-- 電池本體 -->
+            <rect x="25" y="12" width="70" height="98" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <rect x="25" y="12" width="70" height="32" rx="10" fill="#ef4444"/>
+            <rect x="25" y="34" width="70" height="10" fill="#ef4444"/>
+            <text x="60" y="36" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">＋</text>
+            <text x="60" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">1.5V</text>
+            <text x="60" y="101" text-anchor="middle" font-size="22" font-weight="900" fill="#93c5fd">－</text>
+            <text x="18" y="25" text-anchor="end" font-size="13" font-weight="800" fill="#dc2626">正極流出</text>
+            <text x="18" y="110" text-anchor="end" font-size="13" font-weight="800" fill="#1e40af">負極流入</text>
+          </g>
+
+          <!-- 開關 -->
+          <g transform="translate(275, 92)">
+            <rect x="0" y="12" width="75" height="32" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="14" cy="28" r="6" fill="#0f2942"/>
+            <circle cx="61" cy="28" r="6" fill="#0f2942"/>
+            <line id="ov-switch-arm" x1="14" y1="28" x2="61" y2="28" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+            <text x="37" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#0f2942">開關</text>
+            <text x="37" y="81" text-anchor="middle" font-size="12" fill="#15803d" font-weight="700">（無極性）</text>
+          </g>
+
+          <!-- 電阻 -->
+          <g transform="translate(385, 96)">
+            <rect x="6" y="8" width="66" height="32" rx="12" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+            <rect x="18" y="8" width="7" height="32" fill="#7c2d12"/>
+            <rect x="30" y="8" width="7" height="32" fill="#0f172a"/>
+            <rect x="42" y="8" width="7" height="32" fill="#dc2626"/>
+            <rect x="57" y="8" width="6" height="32" fill="#ca8a04"/>
+            <text x="39" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="#0f2942">電阻</text>
+            <text x="39" y="77" text-anchor="middle" font-size="12" fill="#15803d" font-weight="700">限流保護</text>
+          </g>
+
+          <!-- 整流二極體 -->
+          <g transform="translate(505, 96)">
+            <rect x="6" y="8" width="72" height="32" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <!-- 銀色色環在負極(右) -->
+            <rect x="60" y="8" width="11" height="32" fill="#cbd5e1"/>
+            <text x="0" y="0" font-size="14" font-weight="900" fill="#ef4444">＋</text>
+            <text x="74" y="0" font-size="14" font-weight="900" fill="#1e40af">－</text>
+            <text x="42" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="#0f2942">整流二極體</text>
+            <text x="42" y="77" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="700">正進負出</text>
+          </g>
+
+          <!-- LED 發光二極體 -->
+          <g transform="translate(630, 82)">
+            <circle id="ov-led-glow" cx="38" cy="24" r="30" fill="#fde047" opacity="0.75" filter="url(#glowYellow)"/>
+            <path d="M 16 42 L 16 20 A 22 22 0 0 1 60 20 L 60 42 Z" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+            <rect x="12" y="40" width="52" height="8" rx="3" fill="#eab308"/>
+            <text x="2" y="18" font-size="14" font-weight="900" fill="#ef4444">＋</text>
+            <text x="64" y="18" font-size="14" font-weight="900" fill="#1e40af">－</text>
+            <text x="38" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#0f2942">LED</text>
+            <text x="38" y="91" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="700">正進負出</text>
+          </g>
+
+          <!-- 回流文字標示 -->
+          <rect x="330" y="242" width="320" height="36" rx="18" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="490" y="266" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">← 電流統一經由導線流回電池負極（－）</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 分頁 2：七大基本零件圖解 ==================== -->
+  <section id="parts" class="tab-panel">
+    <div class="section-intro">
+      <h2>🧩 七大基本電子零件圖解</h2>
+      <p>每個零件同時對照<strong>「實際外觀圖（寫實 SVG）」</strong>與<strong>「標準電路符號（考試與電路圖專用）」</strong>，並清楚標示功用與極性辨別方式。</p>
+    </div>
+
+    <div class="grid-parts">
+
+      <!-- 1. 電池 -->
+      <article class="part-card">
+        <div class="part-header">
+          <div>
+            <h3>1. 電池<span class="part-en">Battery / Cell</span></h3>
+          </div>
+          <span class="tag tag-source">供電・有極性</span>
+        </div>
+        <div class="part-visuals">
+          <div class="visual-box">
+            <span class="visual-label">實際外觀圖</span>
+            <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+              <!-- 平底負極 -->
+              <rect x="24" y="42" width="10" height="46" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+              <!-- 電池主體 -->
+              <rect x="32" y="34" width="142" height="62" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+              <rect x="122" y="34" width="52" height="62" rx="8" fill="#ef4444"/>
+              <rect x="122" y="34" width="14" height="62" fill="#ef4444"/>
+              <!-- 凸起正極 -->
+              <rect x="174" y="48" width="14" height="34" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+              <!-- 標籤 -->
+              <text x="58" y="73" font-size="26" font-weight="900" fill="#93c5fd">－</text>
+              <text x="95" y="71" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">AA 1.5V</text>
+              <text x="148" y="73" text-anchor="middle" font-size="26" font-weight="900" fill="#ffffff">＋</text>
+              <!-- 標註 -->
+              <text x="29" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">平底＝負極(-)</text>
+              <text x="176" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">凸起＝正極(+)</text>
+            </svg>
+          </div>
+          <div class="visual-box">
+            <span class="visual-label">標準電路符號</span>
+            <svg viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+              <line x1="20" y1="65" x2="68" y2="65" stroke="#0f2942" stroke-width="4"/>
+              <!-- 短粗線：負極 -->
+              <line x1="68" y1="45" x2="68" y2="85" stroke="#1e40af" stroke-width="7"/>
+              <!-- 長細線：正極 -->
+              <line x1="90" y1="26" x2="90" y2="104" stroke="#ef4444" stroke-width="4"/>
+              <line x1="90" y1="65" x2="140" y2="65" stroke="#0f2942" stroke-width="4"/>
+              <text x="52" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#1e40af">－</text>
+              <text x="108" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#ef4444">＋</text>
+              <text x="80" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">長線正極、短線負極</text>
+            </svg>
+          </div>
+        </div>
+        <div class="part-body">
+          <div class="info-row">
+            <strong>📌 零件功用</strong>
+            發電（提供電能）的來源，推動整個電路的電流流動。
+          </div>
+          <div class="info-row polar-tip">
+            <strong>⚡ 極性辨別與電流方向</strong>
+            凸起端為<span class="pos-text">正極（＋）</span>，平底端為<span class="neg-text">負極（－）</span>。電流從電池正極<strong>流出</strong>，最後回到負極<strong>流入</strong>。
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 開關 -->
+      <article class="part-card">
+        <div class="part-header">
+          <div>
+            <h3>2. 開關<span class="part-en">Switch</span></h3>
+          </div>
+          <span class="tag tag-nonpolar">無極性</span>
+        </div>
+        <div class="part-visuals">
+          <div class="visual-box">
+            <span class="visual-label">實際外觀圖（滑動開關）</span>
+            <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+              <!-- 金屬接腳 -->
+              <rect x="64" y="84" width="10" height="30" rx="2" fill="#94a3b8"/>
+              <rect x="105" y="84" width="10" height="30" rx="2" fill="#94a3b8"/>
+              <rect x="146" y="84" width="10" height="30" rx="2" fill="#94a3b8"/>
+              <!-- 外殼 -->
+              <rect x="44" y="48" width="132" height="40" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+              <rect x="60" y="58" width="100" height="20" rx="5" fill="#1e293b"/>
+              <!-- 滑塊 -->
+              <rect x="70" y="28" width="38" height="34" rx="6" fill="#0f172a"/>
+              <line x1="80" y1="36" x2="80" y2="54" stroke="#64748b" stroke-width="3"/>
+              <line x1="89" y1="36" x2="89" y2="54" stroke="#64748b" stroke-width="3"/>
+              <line x1="98" y1="36" x2="98" y2="54" stroke="#64748b" stroke-width="3"/>
+              <text x="110" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">撥動切換「導通／斷路」</text>
+            </svg>
+          </div>
+          <div class="visual-box">
+            <span class="visual-label">標準電路符號</span>
+            <svg viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+              <line x1="18" y1="74" x2="50" y2="74" stroke="#0f2942" stroke-width="4"/>
+              <line x1="110" y1="74" x2="142" y2="74" stroke="#0f2942" stroke-width="4"/>
+              <line x1="50" y1="74" x2="104" y2="42" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="50" cy="74" r="6" fill="#fff" stroke="#0f2942" stroke-width="3"/>
+              <circle cx="110" cy="74" r="6" fill="#fff" stroke="#0f2942" stroke-width="3"/>
+              <text x="80" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">（圖為斷開狀態）</text>
+            </svg>
+          </div>
+        </div>
+        <div class="part-body">
+          <div class="info-row">
+            <strong>📌 零件功用</strong>
+            控制電路的「通路（ON）」與「斷路（OFF）」，決定是否讓電流通過。
+          </div>
+          <div class="info-row nonpolar-tip">
+            <strong>✅ 極性說明</strong>
+            <strong>無極性</strong>，不分正負極，兩端接法對調也不影響使用。
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 導線 -->
+      <article class="part-card">
+        <div class="part-header">
+          <div>
+            <h3>3. 導線<span class="part-en">Wire</span></h3>
+          </div>
+          <span class="tag tag-nonpolar">無極性</span>
+        </div>
+        <div class="part-visuals">
+          <div class="visual-box">
+            <span class="visual-label">實際外觀圖（剝皮銅線）</span>
+            <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+              <!-- 左側銅線芯 -->
+              <path d="M 14 58 L 58 58 L 58 72 L 14 72 Z" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+              <!-- 絕緣外皮 -->
+              <rect x="54" y="48" width="112" height="34" rx="8" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+              <rect x="54" y="54" width="112" height="6" fill="#fca5a5" opacity="0.6"/>
+              <!-- 右側銅線芯 -->
+              <path d="M 166 58 L 206 58 L 206 72 L 166 72 Z" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+              <text x="110" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">絕緣外皮（保護防短路）</text>
+              <text x="110" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">內部銅線芯（導電）</text>
+            </svg>
+          </div>
+          <div class="visual-box">
+            <span class="visual-label">標準電路符號</span>
+            <svg viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+              <line x1="20" y1="65" x2="140" y2="65" stroke="#0f2942" stroke-width="4.5" stroke-linecap="round"/>
+              <text x="80" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">以直線表示連接路徑</text>
+            </svg>
+          </div>
+        </div>
+        <div class="part-body">
+          <div class="info-row">
+            <strong>📌 零件功用</strong>
+            連接各電子零件，提供低電阻的路徑讓電流順利通過。
+          </div>
+          <div class="info-row nonpolar-tip">
+            <strong>✅ 極性說明</strong>
+            <strong>無極性</strong>。常用紅色外皮接正極、黑色外皮接負極，方便分辨配線。
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. 電阻 -->
+      <article class="part-card">
+        <div class="part-header">
+          <div>
+            <h3>4. 電阻<span class="part-en">Resistor</span></h3>
+          </div>
+          <span class="tag tag-nonpolar">無極性</span>
+        </div>
+        <div class="part-visuals">
+          <div class="visual-box">
+            <span class="visual-label">實際外觀圖（四色環電阻）</span>
+            <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+              <line x1="16" y1="65" x2="204" y2="65" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+              <!-- 電阻本體 -->
+              <rect x="52" y="42" width="116" height="46" rx="20" fill="#f5d08a" stroke="#b45309" stroke-width="2"/>
+              <!-- 色環：棕 黑 紅 金 -->
+              <rect x="74" y="42" width="10" height="46" fill="#7c2d12"/>
+              <rect x="94" y="42" width="10" height="46" fill="#0f172a"/>
+              <rect x="114" y="42" width="10" height="46" fill="#dc2626"/>
+              <rect x="142" y="42" width="9" height="46" fill="#ca8a04"/>
+              <text x="110" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">色環用來標示電阻值（Ω）</text>
+            </svg>
+          </div>
+          <div class="visual-box">
+            <span class="visual-label">標準電路符號</span>
+            <svg viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+              <polyline points="14,65 36,65 44,44 58,86 72,44 86,86 100,44 114,86 122,65 146,65"
+                        fill="none" stroke="#0f2942" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+              <text x="80" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">鋸齒狀符號</text>
+            </svg>
+          </div>
+        </div>
+        <div class="part-body">
+          <div class="info-row">
+            <strong>📌 零件功用</strong>
+            限制電流大小、保護其他零件（如防止 LED 過熱燒毀），並將部分電能轉換為熱能。
+          </div>
+          <div class="info-row nonpolar-tip">
+            <strong>✅ 極性說明</strong>
+            <strong>無極性</strong>，正反方向插接的效果完全相同。
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. 整流二極體 -->
+      <article class="part-card">
+        <div class="part-header">
+          <div>
+            <h3>5. 整流二極體<span class="part-en">Rectifier Diode</span></h3>
+          </div>
+          <span class="tag tag-polar">用電・有極性</span>
+        </div>
+        <div class="part-visuals">
+          <div class="visual-box">
+            <span class="visual-label">實際外觀圖</span>
+            <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+              <line x1="16" y1="65" x2="204" y2="65" stroke="#94a3b8" stroke-width="6"/>
+              <!-- 黑色圓柱體 -->
+              <rect x="52" y="42" width="116" height="46" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+              <!-- 銀色色環（負極） -->
+              <rect x="142" y="42" width="16" height="46" fill="#cbd5e1"/>
+              <!-- 方向標示 -->
+              <text x="72" y="30" text-anchor="middle" font-size="13" font-weight="900" fill="#ef4444">正極 (＋)</text>
+              <text x="150" y="30" text-anchor="middle" font-size="13" font-weight="900" fill="#1e40af">負極 (－)</text>
+              <text x="150" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">銀/白色環這側</text>
+              <!-- 箭頭 -->
+              <line x1="66" y1="65" x2="128" y2="65" stroke="#facc15" stroke-width="3.5"/>
+              <polygon points="128,58 140,65 128,72" fill="#facc15"/>
+            </svg>
+          </div>
+          <div class="visual-box">
+            <span class="visual-label">標準電路符號</span>
+            <svg viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+              <line x1="16" y1="65" x2="58" y2="65" stroke="#0f2942" stroke-width="4"/>
+              <polygon points="58,42 58,88 100,65" fill="#0f2942"/>
+              <line x1="100" y1="42" x2="100" y2="88" stroke="#1e40af" stroke-width="5"/>
+              <line x1="100" y1="65" x2="144" y2="65" stroke="#0f2942" stroke-width="4"/>
+              <text x="48" y="34" text-anchor="middle" font-size="16" font-weight="900" fill="#ef4444">＋</text>
+              <text x="110" y="34" text-anchor="middle" font-size="16" font-weight="900" fill="#1e40af">－</text>
+              <text x="80" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">箭頭方向即電流方向</text>
+            </svg>
+          </div>
+        </div>
+        <div class="part-body">
+          <div class="info-row">
+            <strong>📌 零件功用</strong>
+            具有<strong>單向導電性</strong>，只允許電流從正極（陽極）流向負極（陰極），防止電流逆流。
+          </div>
+          <div class="info-row polar-tip">
+            <strong>⚡ 極性辨別方式</strong>
+            外殼有<strong>銀色／白色色環</strong>的一端為<span class="neg-text">負極（－）</span>，無色環的一端為<span class="pos-text">正極（＋）</span>。
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. 發光二極體 LED -->
+      <article class="part-card">
+        <div class="part-header">
+          <div>
+            <h3>6. 發光二極體 (LED)<span class="part-en">Light Emitting Diode</span></h3>
+          </div>
+          <span class="tag tag-polar">用電・有極性</span>
+        </div>
+        <div class="part-visuals">
+          <div class="visual-box">
+            <span class="visual-label">實際外觀圖（3大辨別特徵）</span>
+            <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+              <!-- 長腳(正極) 左 -->
+              <rect x="86" y="76" width="7" height="52" fill="#94a3b8"/>
+              <!-- 短腳(負極) 右 -->
+              <rect x="122" y="76" width="7" height="36" fill="#94a3b8"/>
+              <!-- LED 透明圓頂 -->
+              <path d="M 68 72 L 68 42 A 40 40 0 0 1 148 42 L 148 72 Z" fill="#fef08a" fill-opacity="0.85" stroke="#eab308" stroke-width="2.5"/>
+              <!-- 平切面(右側) -->
+              <rect x="63" y="68" width="85" height="10" rx="2" fill="#eab308"/>
+              <line x1="148" y1="62" x2="148" y2="80" stroke="#1e40af" stroke-width="4"/>
+              <!-- 內部金屬片：左小(正)、右大碗狀(負) -->
+              <polygon points="86,70 86,46 98,46 98,70" fill="#64748b"/>
+              <polygon points="108,70 108,42 132,42 132,70" fill="#334155"/>
+              <!-- 標註 -->
+              <text x="50" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ef4444">長腳＝正(+)</text>
+              <text x="166" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">短腳＝負(-)</text>
+              <text x="176" y="64" text-anchor="start" font-size="11" font-weight="800" fill="#1e40af">平切面(-)</text>
+              <text x="108" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">內部大碗＝負(-)</text>
+            </svg>
+          </div>
+          <div class="visual-box">
+            <span class="visual-label">標準電路符號</span>
+            <svg viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+              <line x1="16" y1="74" x2="58" y2="74" stroke="#0f2942" stroke-width="4"/>
+              <polygon points="58,52 58,96 98,74" fill="#0f2942"/>
+              <line x1="98" y1="52" x2="98" y2="96" stroke="#1e40af" stroke-width="5"/>
+              <line x1="98" y1="74" x2="144" y2="74" stroke="#0f2942" stroke-width="4"/>
+              <!-- 發光箭頭 -->
+              <line x1="76" y1="42" x2="94" y2="22" stroke="#f59e0b" stroke-width="3"/>
+              <polygon points="94,22 85,23 93,31" fill="#f59e0b"/>
+              <line x1="94" y1="48" x2="112" y2="28" stroke="#f59e0b" stroke-width="3"/>
+              <polygon points="112,28 103,29 111,37" fill="#f59e0b"/>
+              <text x="80" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">二極體加發光箭頭</text>
+            </svg>
+          </div>
+        </div>
+        <div class="part-body">
+          <div class="info-row">
+            <strong>📌 零件功用</strong>
+            具單向導電性，當電流由正極流向負極時會發出光亮（省電、壽命長）。
+          </div>
+          <div class="info-row polar-tip">
+            <strong>⚡ 三種辨別極性的方法</strong>
+            ① <strong>長腳</strong>正極(<span class="pos-text">＋</span>)、<strong>短腳</strong>負極(<span class="neg-text">－</span>)<br>
+            ② 燈殼邊緣有<strong>平切面</strong>的一側為負極(<span class="neg-text">－</span>)<br>
+            ③ 透光內部金屬片<strong>較大（碗狀）</strong>為負極(<span class="neg-text">－</span>)、較小為正極(<span class="pos-text">＋</span>)
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. 電容 -->
+      <article class="part-card">
+        <div class="part-header">
+          <div>
+            <h3>7. 電容（電解電容）<span class="part-en">Electrolytic Capacitor</span></h3>
+          </div>
+          <span class="tag tag-polar">儲能・有極性</span>
+        </div>
+        <div class="part-visuals">
+          <div class="visual-box">
+            <span class="visual-label">實際外觀圖</span>
+            <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+              <!-- 長腳(正) 左、短腳(負) 右 -->
+              <rect x="86" y="80" width="7" height="44" fill="#94a3b8"/>
+              <rect x="122" y="80" width="7" height="30" fill="#94a3b8"/>
+              <!-- 圓柱體 -->
+              <rect x="68" y="20" width="80" height="64" rx="8" fill="#0369a1" stroke="#0c4a6e" stroke-width="2"/>
+              <ellipse cx="108" cy="20" rx="40" ry="8" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+              <!-- 負極白色色帶 -->
+              <rect x="120" y="22" width="22" height="62" fill="#e2e8f0"/>
+              <text x="131" y="42" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">－</text>
+              <text x="131" y="60" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">－</text>
+              <text x="131" y="78" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">－</text>
+              <text x="94" y="57" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">100μF</text>
+              <text x="48" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ef4444">長腳＝正(+)</text>
+              <text x="174" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">色帶(-)</text>
+            </svg>
+          </div>
+          <div class="visual-box">
+            <span class="visual-label">標準電路符號</span>
+            <svg viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+              <line x1="18" y1="65" x2="70" y2="65" stroke="#0f2942" stroke-width="4"/>
+              <!-- 正極直線 -->
+              <line x1="70" y1="36" x2="70" y2="94" stroke="#ef4444" stroke-width="5"/>
+              <!-- 負極弧線 -->
+              <path d="M 94 36 Q 82 65 94 94" fill="none" stroke="#1e40af" stroke-width="5"/>
+              <line x1="90" y1="65" x2="142" y2="65" stroke="#0f2942" stroke-width="4"/>
+              <text x="56" y="32" text-anchor="middle" font-size="18" font-weight="900" fill="#ef4444">＋</text>
+              <text x="104" y="32" text-anchor="middle" font-size="18" font-weight="900" fill="#1e40af">－</text>
+              <text x="80" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">電解電容（有極性）</text>
+            </svg>
+          </div>
+        </div>
+        <div class="part-body">
+          <div class="info-row">
+            <strong>📌 零件功用</strong>
+            儲存與釋放電荷、穩定電壓（如同微型蓄水池，避免電壓突然劇烈波動）。
+          </div>
+          <div class="info-row polar-tip">
+            <strong>⚡ 兩種辨別極性的方法</strong>
+            ① <strong>長腳</strong>正極(<span class="pos-text">＋</span>)、<strong>短腳</strong>負極(<span class="neg-text">－</span>)<br>
+            ② 外殼有<strong>淺色/白色長條色帶標示「－」</strong>的一側為負極(<span class="neg-text">－</span>)
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== 分頁 3：有極性零件辨別特訓 ==================== -->
+  <section id="polarity" class="tab-panel">
+    <div class="section-intro">
+      <h2>🎯 有極性零件辨別特訓：並排比較一次記牢！</h2>
+      <p>考題最常出現的四大有極性零件：<strong>電池、整流二極體、LED、電解電容</strong>。牢記兩句口訣就不會接反！</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 22px;">
+      <div class="card" style="background: #fff7ed; border-color: #fdba74;">
+        <h3 style="margin:0 0 8px; color:#c2410c; font-size:1.3rem;">口訣 ①：供電零件（電池）</h3>
+        <p style="margin:0; font-size:1.15rem; font-weight:700; color:#7c2d12;">
+          電流從電池 <span class="pos-text">正極（＋）流出去</span>，繞一圈後統一流回 <span class="neg-text">負極（－）</span>。
+        </p>
+      </div>
+      <div class="card" style="background: #eff6ff; border-color: #93c5fd;">
+        <h3 style="margin:0 0 8px; color:#1e40af; font-size:1.3rem;">口訣 ②：用電／儲能零件（二極體、LED、電容）</h3>
+        <p style="margin:0; font-size:1.15rem; font-weight:700; color:#1e3a8a;">
+          電流從零件 <span class="pos-text">正極（＋）進去</span>，從零件 <span class="neg-text">負極（－）出來</span>！
+        </p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">零件名稱</th>
+            <th style="width:16%;">角色定位</th>
+            <th style="width:20%;">電流進出方向</th>
+            <th style="width:23%;">正極（＋）辨別方式</th>
+            <th style="width:23%;">負極（－）辨別方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🔋 電池</strong></td>
+            <td><span class="tag tag-source">發電（供電）</span></td>
+            <td><span class="pos-text">正極流出</span> → <span class="neg-text">負極流入</span></td>
+            <td>凸起端（符號：長細線）</td>
+            <td>平底端（符號：短粗線）</td>
+          </tr>
+          <tr>
+            <td><strong>整流二極體</strong></td>
+            <td><span class="tag tag-polar">用電（單向）</span></td>
+            <td><span class="pos-text">正極進去</span> → <span class="neg-text">負極出來</span></td>
+            <td>沒有色環的那一端</td>
+            <td><strong>銀色／白色色環</strong>那一端</td>
+          </tr>
+          <tr>
+            <td><strong>💡 LED</strong></td>
+            <td><span class="tag tag-polar">用電（發光）</span></td>
+            <td><span class="pos-text">正極進去</span> → <span class="neg-text">負極出來</span></td>
+            <td><strong>長腳</strong>、內部小金屬片</td>
+            <td><strong>短腳</strong>、燈殼平切面、內部大碗狀金屬片</td>
+          </tr>
+          <tr>
+            <td><strong>電解電容</strong></td>
+            <td><span class="tag tag-polar">儲能（穩壓）</span></td>
+            <td><span class="pos-text">正極進去</span> → <span class="neg-text">負極出來</span></td>
+            <td><strong>長腳</strong>、無色帶側</td>
+            <td><strong>短腳</strong>、白色長條色帶標示「－」側</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 分頁 4：串聯與並聯接法圖解 ==================== -->
+  <section id="circuits" class="tab-panel">
+    <div class="section-intro">
+      <h2>🔀 串聯（Series）與並聯（Parallel）互動模擬</h2>
+      <p>親自點擊下方的開關與「模擬斷路」按鈕，觀察電流路徑與 LED 亮滅的差異！</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 24px;">
+
+      <!-- 串聯電路 -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="margin:0; font-size:1.35rem;">① 串聯電路（Series）</h3>
+          <span id="ser-status" class="status-pill on">兩燈皆亮（微亮）</span>
+        </div>
+        <p style="font-size:0.96rem; color:var(--text-sub); margin:8px 0 0;">
+          接法：<strong>首尾相連</strong>，只有<strong>唯一一條</strong>電流路徑（電池＋ → LED1＋ → LED1－ → LED2＋ → LED2－ → 電池－）。
+        </p>
+
+        <div class="controls-bar">
+          <button id="ser-sw-btn" class="ctrl-btn is-on">總開關：ON</button>
+          <button id="ser-break-btn" class="ctrl-btn secondary">🔧 模擬取下 LED1（斷路）</button>
+        </div>
+
+        <div class="svg-stage">
+          <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glowY2" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="6" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- 導線 -->
+            <path d="M 70 100 L 70 56 L 410 56 L 410 220 L 70 220 L 70 180"
+                  fill="none" stroke="#94a3b8" stroke-width="9" stroke-linejoin="round"/>
+            <path id="ser-flow" class="current-flow"
+                  d="M 70 100 L 70 56 L 410 56 L 410 220 L 70 220 L 70 180"
+                  fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linejoin="round"/>
+            <!-- 電池 -->
+            <g transform="translate(42, 100)">
+              <rect x="18" y="-8" width="20" height="10" rx="2" fill="#dc2626"/>
+              <rect x="4" y="0" width="48" height="80" rx="8" fill="#1e293b"/>
+              <rect x="4" y="0" width="48" height="26" rx="8" fill="#ef4444"/>
+              <text x="28" y="20" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">＋</text>
+              <text x="28" y="70" text-anchor="middle" font-size="18" font-weight="900" fill="#93c5fd">－</text>
+            </g>
+            <!-- LED 1 -->
+            <g transform="translate(155, 32)">
+              <circle id="ser-led1-glow" cx="26" cy="24" r="24" fill="#fde047" opacity="0.65" filter="url(#glowY2)"/>
+              <circle cx="26" cy="24" r="18" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+              <text x="26" y="29" text-anchor="middle" font-size="12" font-weight="900" fill="#713f12">LED1</text>
+              <text x="0" y="10" font-size="13" font-weight="900" fill="#ef4444">＋</text>
+              <text x="46" y="10" font-size="13" font-weight="900" fill="#1e40af">－</text>
+              <text id="ser-led1-x" x="26" y="34" text-anchor="middle" font-size="34" font-weight="900" fill="#dc2626" opacity="0">✕</text>
+            </g>
+            <!-- LED 2 -->
+            <g transform="translate(275, 32)">
+              <circle id="ser-led2-glow" cx="26" cy="24" r="24" fill="#fde047" opacity="0.65" filter="url(#glowY2)"/>
+              <circle cx="26" cy="24" r="18" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+              <text x="26" y="29" text-anchor="middle" font-size="12" font-weight="900" fill="#713f12">LED2</text>
+              <text x="0" y="10" font-size="13" font-weight="900" fill="#ef4444">＋</text>
+              <text x="46" y="10" font-size="13" font-weight="900" fill="#1e40af">－</text>
+            </g>
+            <text x="240" y="256" text-anchor="middle" font-size="14" font-weight="800" fill="#0f2942">只要任一處斷路，整個電路全部不亮！</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 並聯電路 -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="margin:0; font-size:1.35rem;">② 並聯電路（Parallel）</h3>
+          <span id="par-status" class="status-pill on">兩條分支皆亮（明亮）</span>
+        </div>
+        <p style="font-size:0.96rem; color:var(--text-sub); margin:8px 0 0;">
+          接法：<strong>正極接正極、負極接負極</strong>，各自形成<strong>獨立的分支路徑</strong>。
+        </p>
+
+        <div class="controls-bar">
+          <button id="par-main-btn" class="ctrl-btn is-on">總開關：ON</button>
+          <button id="par-b1-btn" class="ctrl-btn secondary">分支1開關：ON</button>
+          <button id="par-b2-btn" class="ctrl-btn secondary">分支2開關：ON</button>
+        </div>
+
+        <div class="svg-stage">
+          <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+            <!-- 主幹道 -->
+            <path d="M 70 100 L 70 50 L 380 50 L 380 220 L 70 220 L 70 180"
+                  fill="none" stroke="#94a3b8" stroke-width="9" stroke-linejoin="round"/>
+            <line x1="215" y1="50" x2="215" y2="220" stroke="#94a3b8" stroke-width="9"/>
+
+            <!-- 動態電流分支1 -->
+            <path id="par-flow-1" class="current-flow"
+                  d="M 70 100 L 70 50 L 215 50 L 215 220 L 70 220 L 70 180"
+                  fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linejoin="round"/>
+            <!-- 動態電流分支2 -->
+            <path id="par-flow-2" class="current-flow"
+                  d="M 215 50 L 380 50 L 380 220 L 215 220"
+                  fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linejoin="round"/>
+
+            <!-- 電池 -->
+            <g transform="translate(42, 100)">
+              <rect x="18" y="-8" width="20" height="10" rx="2" fill="#dc2626"/>
+              <rect x="4" y="0" width="48" height="80" rx="8" fill="#1e293b"/>
+              <rect x="4" y="0" width="48" height="26" rx="8" fill="#ef4444"/>
+              <text x="28" y="20" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">＋</text>
+              <text x="28" y="70" text-anchor="middle" font-size="18" font-weight="900" fill="#93c5fd">－</text>
+            </g>
+
+            <!-- LED 1 (分支1) -->
+            <g transform="translate(189, 112)">
+              <circle id="par-led1-glow" cx="26" cy="24" r="28" fill="#fde047" opacity="0.9" filter="url(#glowY2)"/>
+              <circle cx="26" cy="24" r="19" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+              <text x="26" y="29" text-anchor="middle" font-size="12" font-weight="900" fill="#713f12">LED1</text>
+              <text x="38" y="-4" font-size="12" font-weight="900" fill="#ef4444">＋</text>
+              <text x="38" y="56" font-size="12" font-weight="900" fill="#1e40af">－</text>
+            </g>
+
+            <!-- LED 2 (分支2) -->
+            <g transform="translate(354, 112)">
+              <circle id="par-led2-glow" cx="26" cy="24" r="28" fill="#fde047" opacity="0.9" filter="url(#glowY2)"/>
+              <circle cx="26" cy="24" r="19" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+              <text x="26" y="29" text-anchor="middle" font-size="12" font-weight="900" fill="#713f12">LED2</text>
+              <text x="38" y="-4" font-size="12" font-weight="900" fill="#ef4444">＋</text>
+              <text x="38" y="56" font-size="12" font-weight="900" fill="#1e40af">－</text>
+            </g>
+            <text x="240" y="256" text-anchor="middle" font-size="14" font-weight="800" fill="#0f2942">單一分支斷開，另一條分支仍可正常發亮！</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 串並聯比較表 -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">比較項目</th>
+            <th style="width:39%;">串聯（Series）</th>
+            <th style="width:39%;">並聯（Parallel）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>電流路徑數量</strong></td>
+            <td>只有 <strong>1 條</strong>路徑（單行道）</td>
+            <td>有 <strong>2 條以上</strong>分支路徑（多車道）</td>
+          </tr>
+          <tr>
+            <td><strong>其中一燈壞掉／取下</strong></td>
+            <td>整個電路斷路，<strong>全部都不亮</strong></td>
+            <td>其他分支不受影響，<strong>依然會亮</strong></td>
+          </tr>
+          <tr>
+            <td><strong>亮度比較（相同電池下）</strong></td>
+            <td>電壓被各燈分擔，<strong>較暗</strong></td>
+            <td>各分支皆獲完整電壓，<strong>較亮</strong></td>
+          </tr>
+          <tr>
+            <td><strong>生活常見應用</strong></td>
+            <td>早期聖誕節燈串、手電筒電池串接</td>
+            <td>家中電燈與插座、汽機車頭燈與尾燈</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 分頁 5：互動隨堂小測驗 ==================== -->
+  <section id="quiz" class="tab-panel">
+    <div class="score-banner">
+      <div>
+        <h2 style="margin:0; font-size:1.4rem;">📝 隨堂互動小測驗（共 6 題）</h2>
+        <p style="margin:4px 0 0; opacity:0.92;">點擊選項立即檢查答案與解析，全部答完看看你能拿幾分！</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <span class="score-num" id="quiz-score">0 / 6</span>
+        <button id="quiz-reset" class="ctrl-btn secondary" style="padding:8px 16px;">重新作答</button>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+  </section>
+
+</main>
+
+<script>
+  // ====== 1. 頂部 Tab 切換 ======
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabPanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(target).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // ====== 2. 總覽動態開關 ======
+  let ovOn = true;
+  const ovBtn = document.getElementById('overview-switch-btn');
+  ovBtn.addEventListener('click', () => {
+    ovOn = !ovOn;
+    const flow = document.getElementById('ov-flow');
+    const arrows = document.getElementById('ov-arrows');
+    const arm = document.getElementById('ov-switch-arm');
+    const glow = document.getElementById('ov-led-glow');
+    const status = document.getElementById('overview-status');
+    const text = document.getElementById('overview-switch-text');
+
+    if (ovOn) {
+      flow.classList.remove('paused');
+      arrows.style.opacity = '1';
+      arm.setAttribute('y2', '28');
+      arm.setAttribute('stroke', '#16a34a');
+      glow.setAttribute('opacity', '0.75');
+      ovBtn.className = 'ctrl-btn is-on';
+      text.textContent = '開關：ON（閉合通路）';
+      status.className = 'status-pill on';
+      status.textContent = '狀態：通路（電流流動中，LED 發亮）';
+    } else {
+      flow.classList.add('paused');
+      arrows.style.opacity = '0.15';
+      arm.setAttribute('y2', '6');
+      arm.setAttribute('stroke', '#ef4444');
+      glow.setAttribute('opacity', '0');
+      ovBtn.className = 'ctrl-btn is-off';
+      text.textContent = '開關：OFF（斷路）';
+      status.className = 'status-pill off';
+      status.textContent = '狀態：斷路（電流停止，LED 不亮）';
+    }
+  });
+
+  // ====== 3. 串聯電路互動 ======
+  let serSw = true;
+  let serBroken = false;
+  function updateSeries() {
+    const active = serSw && !serBroken;
+    document.getElementById('ser-flow').classList.toggle('paused', !active);
+    document.getElementById('ser-led1-glow').setAttribute('opacity', active ? '0.65' : '0');
+    document.getElementById('ser-led2-glow').setAttribute('opacity', active ? '0.65' : '0');
+    document.getElementById('ser-led1-x').setAttribute('opacity', serBroken ? '1' : '0');
+
+    const swBtn = document.getElementById('ser-sw-btn');
+    swBtn.textContent = serSw ? '總開關：ON' : '總開關：OFF';
+    swBtn.className = serSw ? 'ctrl-btn is-on' : 'ctrl-btn is-off';
+
+    const brkBtn = document.getElementById('ser-break-btn');
+    brkBtn.textContent = serBroken ? '✅ 放回 LED1（恢復連接）' : '🔧 模擬取下 LED1（斷路）';
+    brkBtn.classList.toggle('broken', serBroken);
+
+    const st = document.getElementById('ser-status');
+    if (active) {
+      st.className = 'status-pill on';
+      st.textContent = '兩燈皆亮（微亮）';
+    } else if (serBroken) {
+      st.className = 'status-pill off';
+      st.textContent = 'LED1 斷路 → 兩燈都不亮！';
+    } else {
+      st.className = 'status-pill off';
+      st.textContent = '總開關關閉 → 全部不亮';
+    }
+  }
+  document.getElementById('ser-sw-btn').addEventListener('click', () => { serSw = !serSw; updateSeries(); });
+  document.getElementById('ser-break-btn').addEventListener('click', () => { serBroken = !serBroken; updateSeries(); });
+
+  // ====== 4. 並聯電路互動 ======
+  let parMain = true, parB1 = true, parB2 = true;
+  function updateParallel() {
+    const l1 = parMain && parB1;
+    const l2 = parMain && parB2;
+    document.getElementById('par-flow-1').classList.toggle('paused', !l1);
+    document.getElementById('par-flow-2').classList.toggle('paused', !l2);
+    document.getElementById('par-led1-glow').setAttribute('opacity', l1 ? '0.9' : '0');
+    document.getElementById('par-led2-glow').setAttribute('opacity', l2 ? '0.9' : '0');
+
+    const mBtn = document.getElementById('par-main-btn');
+    mBtn.textContent = parMain ? '總開關：ON' : '總開關：OFF';
+    mBtn.className = parMain ? 'ctrl-btn is-on' : 'ctrl-btn is-off';
+
+    document.getElementById('par-b1-btn').textContent = parB1 ? '分支1開關：ON' : '分支1開關：OFF';
+    document.getElementById('par-b2-btn').textContent = parB2 ? '分支2開關：ON' : '分支2開關：OFF';
+
+    const st = document.getElementById('par-status');
+    if (l1 && l2) {
+      st.className = 'status-pill on';
+      st.textContent = '兩條分支皆亮（明亮）';
+    } else if (l1 || l2) {
+      st.className = 'status-pill on';
+      st.textContent = l1 ? '僅 LED1 亮（獨立運作）' : '僅 LED2 亮（獨立運作）';
+    } else {
+      st.className = 'status-pill off';
+      st.textContent = '目前皆不亮';
+    }
+  }
+  document.getElementById('par-main-btn').addEventListener('click', () => { parMain = !parMain; updateParallel(); });
+  document.getElementById('par-b1-btn').addEventListener('click', () => { parB1 = !parB1; updateParallel(); });
+  document.getElementById('par-b2-btn').addEventListener('click', () => { parB2 = !parB2; updateParallel(); });
+
+  // ====== 5. 互動隨堂小測驗 ======
+  const quizData = [
+    {
+      q: '1. 在電路中，關於「電池」與「LED」的電流方向敘述，何者正確？',
+      opts: [
+        '電池正極流出，LED 從正極進去、負極出來',
+        '電池負極流出，LED 從負極進去、正極出來',
+        '兩者都是從正極流出',
+        'LED 沒有極性，電流哪邊進都可以'
+      ],
+      ans: 0,
+      exp: '電池是「發電」零件，電流從正極流出、最後回負極；LED 是「用電」零件，電流從正極進去、負極出來。'
+    },
+    {
+      q: '2. 拿到一顆全新的 LED，下列哪一種方式「無法」判斷它的負極（－）？',
+      opts: [
+        '接腳比較短的那一隻腳',
+        '燈殼邊緣有平切面的那一側',
+        '透光看到內部金屬片比較大的那一側',
+        '外殼顏色比較深的那一側'
+      ],
+      ans: 3,
+      exp: 'LED 辨別負極三大特徵：短腳、平切面、內部大碗狀金屬片，與外殼顏色深淺無關。'
+    },
+    {
+      q: '3. 觀察「整流二極體」的外觀時，黑色圓柱體上畫有「銀色／白色色環」的那一端是？',
+      opts: ['正極（陽極）', '負極（陰極）', '接地端', '無極性，兩端相同'],
+      ans: 1,
+      exp: '整流二極體有銀色或白色色環的一端為負極（－），只允許電流從無色環端流向色環端。'
+    },
+    {
+      q: '4. 下列哪一組電子零件「全部都無極性」，正反接都可以正常使用？',
+      opts: [
+        '開關、導線、電阻',
+        '電池、LED、電容',
+        '整流二極體、LED、開關',
+        '電阻、電容、導線'
+      ],
+      ans: 0,
+      exp: '開關、導線、電阻皆無極性；電池、整流二極體、LED、電解電容則有正負極之分。'
+    },
+    {
+      q: '5. 在電路中加入「電阻」的主要功用為何？',
+      opts: [
+        '儲存大量電荷，當成備用電池',
+        '限制電流大小，保護 LED 等零件避免燒毀',
+        '把直流電變成交流電',
+        '讓電流只能單方向流動'
+      ],
+      ans: 1,
+      exp: '電阻的功用是限制電流大小，並將部分電能轉換為熱能，避免 LED 電流過大而燒毀。'
+    },
+    {
+      q: '6. 家中的電燈與插座通常採用哪一種接法，才能讓「一盞燈壞掉時，其他電燈依然可以亮」？',
+      opts: ['串聯接法', '並聯接法', '短路接法', '斷路接法'],
+      ans: 1,
+      exp: '並聯電路有多條獨立分支，當其中一條斷開或壞掉時，其他分支仍可維持正常運作。'
+    }
+  ];
+
+  let score = 0;
+  let answered = 0;
+  const quizContainer = document.getElementById('quiz-container');
+  const scoreEl = document.getElementById('quiz-score');
+
+  function renderQuiz() {
+    score = 0;
+    answered = 0;
+    scoreEl.textContent = `0 / ${quizData.length}`;
+    quizContainer.innerHTML = '';
+
+    quizData.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-card';
+      card.innerHTML = `<p class="quiz-q">${item.q}</p>`;
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'quiz-options';
+
+      const fb = document.createElement('div');
+      fb.className = 'quiz-feedback';
+
+      item.opts.forEach((optText, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = `${String.fromCharCode(65 + oIdx)}. ${optText}`;
+        btn.addEventListener('click', () => {
+          const allBtns = optsWrap.querySelectorAll('.opt-btn');
+          allBtns.forEach(b => b.disabled = true);
+          answered++;
+          if (oIdx === item.ans) {
+            btn.classList.add('correct');
+            score++;
+            fb.className = 'quiz-feedback show ok';
+            fb.textContent = `✅ 答對了！ ${item.exp}`;
+          } else {
+            btn.classList.add('wrong');
+            allBtns[item.ans].classList.add('correct');
+            fb.className = 'quiz-feedback show no';
+            fb.textContent = `❌ 答錯囉！正確答案是 ${String.fromCharCode(65 + item.ans)}。${item.exp}`;
+          }
+          scoreEl.textContent = `${score} / ${quizData.length}`;
+        });
+        optsWrap.appendChild(btn);
+      });
+
+      card.appendChild(optsWrap);
+      card.appendChild(fb);
+      quizContainer.appendChild(card);
+    });
+  }
+
+  document.getElementById('quiz-reset').addEventListener('click', renderQuiz);
+  renderQuiz();
+</script>
+</body>
+</html>
